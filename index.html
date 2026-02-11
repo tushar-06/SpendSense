@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpendSense</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#dashboard">
+      <i class="bi bi-wallet2"></i> SpendSense
+    </a>
+
+    <ul class="navbar-nav ms-auto gap-4">
+      <li><a class="nav-link text-white fw-bold" href="#dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a class="nav-link text-white fw-bold" href="#add"><i class="bi bi-plus-circle"></i> Add Expense</a></li>
+      <li><a class="nav-link text-white fw-bold" href="#analysis"><i class="bi bi-lightning-charge"></i> Intelligence</a></li>
+      <li><a class="nav-link text-white fw-bold" href="#history"><i class="bi bi-clock-history"></i> History</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard" class="container-fluid">
+<div class="section-bg">
+
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="dashboard-card bg-primary">
+      <h6>Total Spend</h6>
+      <h2 id="totalSpend">₹0</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card bg-success">
+      <h6>Monthly Spend</h6>
+      <h2 id="monthlySpend">₹0</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card bg-warning text-dark">
+      <h6>Monthly Budget</h6>
+      <h2 id="budgetDisplay">₹0</h2>
+      <div class="budget-box">
+        <input type="number" id="budgetInput" class="form-control mb-2" placeholder="Enter budget">
+        <button class="btn btn-dark btn-sm w-100" onclick="saveBudget()">Save Budget</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="dashboard-card bg-danger">
+      <h6>Remaining Amount</h6>
+      <h2 id="remainingAmount">₹0</h2>
+    </div>
+  </div>
+</div>
+
+<div class="mt-5">
+  <h5>Spending Progress</h5>
+  <div class="progress">
+    <div id="spendingBar" class="progress-bar bg-success" style="width:0%">0%</div>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ================= ADD EXPENSE ================= -->
+<section id="add" class="container mt-5">
+<div class="add-bg">
+<h3 class="fw-bold mb-3">Add Expense</h3>
+<form onsubmit="addExpense(event)" class="card p-4 shadow">
+  <input type="number" id="expAmount" class="form-control mb-3" placeholder="Amount" required>
+  <select id="expCategory" class="form-select mb-3">
+    <option>Food</option>
+    <option>Travel</option>
+    <option>Shopping</option>
+    <option>Bills</option>
+    <option>Other</option>
+  </select>
+  <input type="date" id="expDate" class="form-control mb-3" required>
+  <textarea id="expNote" class="form-control mb-3" placeholder="Note (optional)"></textarea>
+  <button class="btn btn-primary">Add Expense</button>
+</form>
+</div>
+</section>
+
+<!-- ================= FINANCIAL INTELLIGENCE ================= -->
+<section id="analysis" class="container mt-5">
+<div class="analysis-bg">
+
+<h3 class="fw-bold mb-4">
+<i class="bi bi-lightning-charge"></i> Financial Intelligence Panel
+</h3>
+
+<div class="row g-4">
+
+  <!-- SpendScore -->
+  <div class="col-md-6">
+    <div class="card shadow p-4 text-center">
+      <h5 class="fw-bold mb-3">SpendScore</h5>
+      <div class="score-circle mx-auto mb-3">
+        <span id="spendScoreValue">0</span>
+      </div>
+      <p id="scoreMessage" class="fw-semibold"></p>
+    </div>
+  </div>
+
+  <!-- Insights -->
+  <div class="col-md-6">
+    <div class="card shadow p-4">
+      <h5 class="fw-bold mb-3">Smart Insights</h5>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          🔝 Highest Category:
+          <strong id="highestCategory">-</strong>
+        </li>
+        <li class="list-group-item">
+          📊 Average Expense:
+          <strong id="averageExpense">₹0</strong>
+        </li>
+        <li class="list-group-item">
+          ⚠ Risk Level:
+          <strong id="riskLevel">Low</strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section id="history" class="container mt-5 mb-5">
+<h3 class="fw-bold mb-3">Expense History</h3>
+<table class="table table-bordered table-hover">
+<thead class="table-primary">
+<tr>
+  <th>Date</th><th>Category</th><th>Amount</th><th>Note</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="historyTable"></tbody>
+</table>
+</section>
+
+<footer class="mt-5 py-4 bg-primary text-white text-center">
+© 2026 SpendSense | Designed by Tushar
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
